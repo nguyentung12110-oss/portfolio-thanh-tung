@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Cá Nhân | Nhập môn Công nghệ số & Ứng dụng AI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- Thanh điều hướng -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="font-bold text-lg tracking-tight text-slate-900 dark:text-white flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm font-extrabold">PF</span>
+        <span>Nguyễn Thanh Tùng</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#home" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Trang chủ</a>
+        <a href="#about" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Giới thiệu</a>
+        <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Bài tập (6)</a>
+        <a href="#reflection" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Tổng kết</a>
+        <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Liên hệ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Đổi giao diện sáng tối"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#home" class="block py-1.5 hover:text-emerald-600">Trang chủ</a>
+      <a href="#about" class="block py-1.5 hover:text-emerald-600">Giới thiệu</a>
+      <a href="#projects" class="block py-1.5 hover:text-emerald-600">Bài tập (6)</a>
+      <a href="#reflection" class="block py-1.5 hover:text-emerald-600">Tổng kết</a>
+      <a href="#contact" class="block py-1.5 hover:text-emerald-600">Liên hệ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Trang chủ -->
+    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-14 sm:pt-24 sm:pb-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 mb-6">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+          Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Xin chào, mình là <br><span class="text-emerald-600 dark:text-emerald-400">Nguyễn Thanh Tùng</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          Đây là Portfolio Kỹ thuật số (Digital Portfolio) tổng hợp kiến thức, kỹ năng số và 6 bài tập thực hành của mình trong suốt học phần. Bạn có thể bấm vào từng bài bên dưới để xem quy trình, minh chứng và sản phẩm hoàn thiện.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+            Xem 6 bài tập
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#reflection" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold text-sm transition">
+            Đọc phần tổng kết
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giới thiệu & Mục tiêu (Bước 1) -->
+    <section id="about" class="bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mb-4">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <h2 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Giới thiệu bản thân</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Sinh viên ngành <strong>K70 Văn hóa học</strong>, lớp <strong>VNU1001 · K70 9</strong>, trường <strong>VNU-USSH</strong>. Quan tâm đến công nghệ số, năng suất học tập và ứng dụng AI thực tế.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center mb-4">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+            <h2 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Mục tiêu học tập</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Làm chủ kỹ năng tổ chức dữ liệu, tìm kiếm học thuật chính xác, viết prompt hiệu quả, phối hợp nhóm trực tuyến và sử dụng AI có trách nhiệm.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center mb-4">
+              <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+            </div>
+            <h2 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Mục tiêu Portfolio</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Hệ thống hóa toàn bộ 6 bài tập nhỏ thành một sản phẩm thống nhất, dễ tra cứu để đánh giá học phần và giới thiệu năng lực cá nhân sau này.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục 6 bài tập (#projects) - Bước 2 -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Bước 2 · Hệ thống hóa kết quả</p>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Các bài tập thành phần</h2>
+        </div>
+
+        <div id="filterBar" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white transition">Tất cả (6)</button>
+          <button data-filter="foundation" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition">Cơ bản số</button>
+          <button data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition">AI & Prompt</button>
+          <button data-filter="collab" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition">Hợp tác & Đạo đức</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Tổng kết & Cảm nhận (Bước 3) -->
+    <section id="reflection" class="bg-white dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Bước 3 · Hoàn thiện Portfolio</p>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1 mb-6">Tổng kết & Cảm nhận cá nhân</h2>
+        <div class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <p>
+            <strong>Điều mình học được nhiều nhất:</strong> <em>Qua 6 bài tập thực hành từ cách tổ chức thư mục khoa học, tìm kiếm học thuật nâng cao cho đến kỹ thuật viết prompt và sử dụng AI có trách nhiệm, mình đã biết cách kết hợp công nghệ số và AI để học tập bài bản, nhanh chóng và có kiểm chứng hơn.</em>
+          </p>
+          <p>
+            <strong>Khó khăn gặp phải và cách vượt qua:</strong> <em>Ban đầu mình khá lúng túng khi lọc nguồn tin học thuật đáng tin cậy, cải tiến prompt sao cho đúng ý và tự đưa trang Portfolio lên mạng, nhưng nhờ thử nghiệm nhiều lần, đối chiếu lại với tiêu chí đề bài và tham khảo hướng dẫn chi tiết nên mình đã tự hoàn thiện được sản phẩm.</em>
+          </p>
+          <p>
+            <strong>Định hướng áp dụng trong tương lai:</strong> <em>Trong các học phần chuyên ngành và công việc sau này, mình sẽ duy trì thói quen quản lý dữ liệu ngăn nắp, phối hợp nhóm trực tuyến hiệu quả và luôn giữ tinh thần chủ động, minh bạch khi ứng dụng AI hỗ trợ sáng tạo hay nghiên cứu.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Liên hệ / Footer -->
+  <footer id="contact" class="border-t border-slate-200 dark:border-slate-800 py-10 px-4 sm:px-6 text-center text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto space-y-2">
+      <p class="font-semibold text-slate-700 dark:text-slate-200">Nguyễn Thanh Tùng· MSSV: 25032713</p>
+      <p>
+        Email: <a href="mailto:nguyentung12110@gmail.com" class="text-emerald-600 dark:text-emerald-400 hover:underline">nguyentung12110@gmail.com</a>
+        · Học phần: Nhập môn Công nghệ số và Ứng dụng AI (2026)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal chi tiết bài tập -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-start justify-between gap-4">
+        <div>
+          <span id="modalBadge" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 mb-1.5"></span>
+          <h3 id="modalTitle" class="text-xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Đóng"
+          class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 text-sm text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    const projectsData = [
+      {
+        id: 'bai-1',
+        code: 'Bài 1 · Mục 1.4',
+        category: 'foundation',
+        icon: 'folder-tree',
+        color: 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
+        title: 'Thao tác cơ bản với tệp tin và thư mục',
+        summary: 'Cấu trúc thư mục tối ưu và quy tắc đặt tên tệp khoa học kèm ảnh chụp minh họa.',
+        detailHtml: `
+          <p><strong>Yêu cầu đề bài:</strong> Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.</p>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs overflow-x-auto">
+HocTap_2026/<br>
+├── 01_NhapMon_CNS_AI/<br>
+│   ├── 01_BaiGiang/<br>
+│   ├── 02_BaiTap_ThucHanh/<br>
+│   │   ├── 2026-10-15_Bai1_ThuMuc_NguyenVanA.pdf<br>
+│   │   └── 2026-10-22_Bai2_TimKiemHocThuat.docx<br>
+│   └── 03_Portfolio_CuoiKy/<br>
+└── 99_LuuTru_ThamKhao/
+          </div>
+          <p><strong>Quy tắc đặt tên tệp:</strong> <code>YYYY-MM-DD_TenBaiTap_HoTen_v1.ext</code> (không dấu, không khoảng trắng, dễ sắp xếp theo thời gian).
+<img src="images/bai1-1.png" alt="Ảnh 1" class="rounded-xl border w-full mt-3">
+
+<img src="images/bai1-2.png" alt="Ảnh 2" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-3.png" alt="Ảnh 3" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-4.png" alt="Ảnh 4" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-5.png" alt="Ảnh 5" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-6.png" alt="Ảnh 6" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-7.png" alt="Ảnh 7" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-8.png" alt="Ảnh 8" class="rounded-xl border w-full mt-3">
+<img src="images/bai1-9.png" alt="Ảnh 9" class="rounded-xl border w-full mt-3">
+
+
+
+
+
+
+
+        `
+      },
+      {
+        id: 'bai-2',
+        code: 'Bài 2 · Mục 2.4',
+        category: 'foundation',
+        icon: 'search-check',
+        color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
+        title: 'Tìm kiếm & đánh giá thông tin học thuật',
+        summary: 'Kết quả tìm kiếm bằng toán tử nâng cao và bảng đánh giá độ tin cậy của nguồn tin.',
+        detailHtml: `
+          <p><strong>Yêu cầu đề bài:</strong> Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.</p>
+          <p><strong>Ví dụ toán tử nâng cao đã dùng:</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><code>"artificial intelligence in education" filetype:pdf</code></li>
+            <li><code>"ứng dụng AI" site:edu.vn OR site:gov.vn</code></li>
+            <li><code>intitle:"generative AI" academic integrity -blog</code></li>
+          </ul>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-slate-200 dark:border-slate-700 text-xs mt-2">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="border border-slate-200 dark:border-slate-700 p-2">Nguồn tin</th>
+                  <th class="border border-slate-200 dark:border-slate-700 p-2">Tác giả / Tổ chức</th>
+                  <th class="border border-slate-200 dark:border-slate-700 p-2">Năm</th>
+                  <th class="border border-slate-200 dark:border-slate-700 p-2">Đánh giá (CRAAP)</th>
+                </tr>
+              </thead>
+              
+<tbody>
+                <tr>
+                  
+<td class="border border-slate-200 dark:border-slate-700 p-2">Guidance for generative AI in education and research (ISBN 978-92-3-100612-8) / https://unesdoc.unesco.org/ark:/48223/pf0000386693</td>
+                  
+<td class="border border-slate-200 dark:border-slate-700 p-2">Fengchun Miao & Wayne Holmes (UNESCO)</td>
+                  
+<td class="border border-slate-200 dark:border-slate-700 p-2">2023</td>
+                  
+<td class="border border-slate-200 dark:border-slate-700 p-2 text-emerald-600 font-semibold">Tin cậy cao</td>
+               
+ </tr>
+            
+
+<tr>
+                  <td class="border border-slate-200 dark:border-slate-700 p-2">Systematic review of research on artificial intelligence applications in higher educationhttps://www.preprints.org/frontend/manuscript/d055531f211a41f01fa0a822e835b7fd/download_pub</td>
+                  <td class="border border-slate-200 dark:border-slate-700 p-2"> Fengchun Miao & Wayne Holmes (UNESCO)</td>
+                  <td class="border border-slate-200 dark:border-slate-700 p-2">2023</td>
+                  <td class="border border-slate-200 dark:border-slate-700 p-2 text-emerald-600 font-semibold">Tin cậy cao</td>
+                </tr> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ </tbody>
+
+<img src="images/bai2-1.png" alt="Ảnh 1" class="rounded-xl border w-full mt-3"> 
+<img src="images/bai2-2.png" alt="Ảnh 2" class="rounded-xl border w-full mt-3">
+           </table>
+          </div>
+        `
+      },
+      {
+        id: 'bai-3',
+        code: 'Bài 3 · Mục 3.4',
+        category: 'ai',
+        icon: 'sparkles',
+        color: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
+        title: 'Viết Prompt hiệu quả cho học tập',
+        summary: 'So sánh trực quan giữa Prompt ban đầu và Prompt cải tiến kèm đầu ra từ AI.',
+        detailHtml: `
+          <p><strong>Yêu cầu đề bài:</strong> Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20">
+              <p class="font-bold text-rose-700 dark:text-rose-300 text-xs uppercase mb-1">Prompt ban đầu</p>
+              <p>"Giải thích cách viết báo cáo học thuật."</p>
+              <p class="mt-2 text-xs text-slate-500">→ Kết quả: Chung chung, thiếu cấu trúc cụ thể cho môn học.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/20">
+              <p class="font-bold text-emerald-700 dark:text-emerald-300 text-xs uppercase mb-1">Prompt cải tiến</p>
+              <p>"Bạn là giảng viên đại học. Hãy lập dàn ý báo cáo 1.500 từ về chủ đề [X] cho sinh viên năm nhất, gồm 4 phần chính, kèm tiêu chí chấm điểm dạng bảng."</p>
+              <p class="mt-2 text-xs text-slate-500">→ Kết quả: Rõ ràng, đúng đối tượng và có thể áp dụng ngay.</p>
+            </div>
+          </div>
+       <img src="images/bai3-1.png" alt="Ảnh 1" class="rounded-xl border w-full mt-3">   
+<img src="images/bai3-2.png" alt="Ảnh 2" class="rounded-xl border w-full mt-3">
+        `
+      },
+      {
+        id: 'bai-4',
+        code: 'Bài 4 · Mục 4.4',
+        category: 'collab',
+        icon: 'users',
+        color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+        title: 'Công cụ hợp tác trực tuyến cho nhóm',
+        summary: 'Minh chứng sử dụng công cụ quản lý dự án nhóm và quy trình phối hợp trực tuyến.',
+        detailHtml: `
+          <p><strong>Yêu cầu đề bài:</strong> Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Công cụ sử dụng:</strong> <em>Google drives</em></li>
+            <li><strong>Cách phân công nhiệm vụ:</strong> Tạo bảng công việc theo cột (Cần làm → Đang làm → Hoàn thành), gắn hạn chót và người phụ trách.</li>
+            <li><strong>Vai trò của mình:</strong> <em>Làm nội dung</em></li>
+          </ul>
+          
+
+<img src="images/bai4-1.png" alt="Ảnh 1" class="rounded-xl border w-full mt-3">
+<img src="images/bai4-2.png" alt="Ảnh 2" class="rounded-xl border w-full mt-3">
+
+
+
+
+
+
+
+
+        `
+      },
+      {
+        id: 'bai-5',
+        code: 'Bài 5 · Mục 5.4',
+        category: 'ai',
+        icon: 'palette',
+        color: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+        title: 'AI tạo sinh hỗ trợ sáng tạo nội dung',
+        summary: 'Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) có AI hỗ trợ.',
+        detailHtml: `
+          <p><strong>Yêu cầu đề bài:</strong> Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Loại sản phẩm:</strong> <em>Poster</em></li>
+            <li><strong>Công cụ AI đã dùng:</strong> <em>Gemini tạo ảnh</em></li>
+            <li><strong>Phần tự chỉnh sửa của mình:</strong> Chọn ý tưởng chủ đề, viết prompt mô tả bối cảnh 1945 và kiểm duyệt bố cục/chính tả tiếng Việt.</li>
+          </ul>
+          
+<img src="images/bai5-san-pham.png" alt="Poster giới thiệu tác phẩm Vợ nhặt - Kim Lân" class="rounded-xl border w-full max-w-md mx-auto mt-3">
+        `
+      },
+      
+
+{
+        id: 'bai-6',
+        code: 'Bài 6 · Mục 6.4',
+        category: 'collab',
+        icon: 'shield-check',
+        color: 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300',
+        title: 'Sử dụng AI có trách nhiệm',
+        summary: 'Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm trong học tập và nghiên cứu.',
+        detailHtml: `
+          <p><strong>Yêu cầu đề bài:</strong> Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.</p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><strong>Minh bạch khi sử dụng AI:</strong> Luôn ghi rõ công cụ AI đã dùng và phạm vi hỗ trợ (gợi ý dàn ý, tạo ảnh minh họa, sửa lỗi diễn đạt…) trong bài tập và báo cáo.</li>
+            <li><strong>Kiểm chứng sự thật &amp; trích dẫn gốc:</strong> AI có thể bịa số liệu, tên tác giả hoặc câu trích dẫn văn học; luôn đối chiếu lại với văn bản gốc và nguồn học thuật uy tín trước khi đưa vào bài.</li>
+            <li><strong>Tôn trọng liêm chính học thuật:</strong> Dùng AI như trợ lý gợi ý và phản biện, tuyệt đối không sao chép nguyên văn sản phẩm của AI để nộp như bài tự viết của mình.</li>
+            <li><strong>Bảo mật thông tin cá nhân:</strong> Không nhập dữ liệu riêng tư (CCCD, mật khẩu, điểm số, tài liệu nội bộ chưa công bố) vào các công cụ AI công cộng.</li>
+            <li><strong>Giữ tư duy phản biện &amp; sáng tạo cá nhân:</strong> Luôn đọc lại, đặt câu hỏi và tự viết lại bằng giọng văn, cảm nhận và lập luận của chính mình.</li>
+            <li><strong>Nhận thức về thiên kiến &amp; công bằng:</strong> Kiểm tra xem nội dung do AI tạo ra có phiến diện, thiếu tôn trọng văn hóa hoặc gây hiểu lầm không trước khi sử dụng.</li>
+          </ol></ol>
+        `
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('projectModal');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function renderProjects(filter = 'all') {
+      const items = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+      grid.innerHTML = items.map(item => `
+        <article class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="w-10 h-10 rounded-xl ${item.color} flex items-center justify-center shrink-0">
+                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+              </span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                ${item.code}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">${item.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.summary}</p>
+          </div>
+          <button type="button" data-id="${item.id}"
+            class="open-modal-btn mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition w-fit">
+            Xem chi tiết & mẫu trình bày
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.open-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.id));
+      });
+      lucide.createIcons();
+    }
+
+    function openModal(id) {
+      const item = projectsData.find(p => p.id === id);
+      if (!item) return;
+      modalBadge.textContent = item.code;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = item.detailHtml;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Bộ lọc danh mục
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition';
+        });
+        btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white transition';
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Giao diện sáng / tối
+    const themeToggle = document.getElementById('themeToggle');
+    try {
+      if (localStorage.getItem('portfolio_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (_) {}
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    // Menu di động
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    renderProjects('all');
+  </script>
+</body>
+</html>
