@@ -504,5 +504,29 @@ HocTap_2026/<br>
 
     renderProjects('all');
   </script>
+    <style>
+    @media print {
+      header, #filterBar, #projectsGrid, #projectModal { display: none !important; }
+      #printAllProjects { display: block !important; }
+      .print-card { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+  <script>
+    (function () {
+      const gridEl = document.getElementById('projectsGrid');
+      if (!gridEl || typeof projectsData === 'undefined') return;
+      const box = document.createElement('div');
+      box.id = 'printAllProjects';
+      box.className = 'hidden space-y-6';
+      box.innerHTML = projectsData.map(item => `
+        <div class="print-card rounded-2xl border border-slate-300 p-6 bg-white text-slate-800 space-y-3">
+          <p class="text-xs font-bold uppercase text-emerald-700">${item.code}</p>
+          <h3 class="text-xl font-bold text-slate-900">${item.title}</h3>
+          <div class="text-sm leading-relaxed space-y-3">${item.detailHtml}</div>
+        </div>
+      `).join('');
+      gridEl.parentNode.insertBefore(box, gridEl.nextSibling);
+    })();
+  </script>
 </body>
 </html>
